@@ -18,5 +18,5 @@ RUN rm -rf vendor bootstrap/cache/*.php \
 CMD php artisan migrate --force; \
     COUNT=$(php artisan tinker --execute='echo \App\Models\User::count();' 2>/dev/null | tail -n1); \
     echo "Users in database: $COUNT"; \
-    if [ "$COUNT" = "0" ] || [ -z "$COUNT" ]; then php artisan migrate:fresh --seed --force; fi \
+    if [ "$COUNT" = "0" ] || [ -z "$COUNT" ]; then php artisan migrate:fresh --seed --force; fi; \
     php -S 0.0.0.0:${PORT:-8080} -t public server.php
