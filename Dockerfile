@@ -10,7 +10,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY . .
 
-RUN composer install --no-interaction --optimize-autoloader --no-scripts \
+RUN rm -rf vendor bootstrap/cache/*.php \
+ && composer install --no-interaction --optimize-autoloader --no-scripts \
  && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache \
  && chmod -R 777 storage bootstrap/cache
 
