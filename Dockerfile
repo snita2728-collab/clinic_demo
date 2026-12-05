@@ -15,4 +15,4 @@ RUN rm -rf vendor bootstrap/cache/*.php \
  && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache \
  && chmod -R 777 storage bootstrap/cache
 
-CMD php artisan serve --host=0.0.0.0 --port=${PORT:-8080}
+CMD php -S 0.0.0.0:${PORT:-8080} -t public server.php
