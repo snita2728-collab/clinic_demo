@@ -15,4 +15,8 @@ RUN rm -rf vendor bootstrap/cache/*.php \
  && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache \
  && chmod -R 777 storage bootstrap/cache
 
-CMD php -S 0.0.0.0:${PORT:-8080} -t public server.php
+CMD php artisan migrate --force; \
+    COUNT=$(php artisan tinker --execute='echo \App\Models\User::count();' 2>/dev/null | tail -n1); \
+    echo "Users in database: $COUNT"; \
+    if [ "$COUNT" = "0" ] || [ -z "$COUNT" ]; then php artisan db:seed --force; fi; \
+    php -S 0.0.0.0:${PORT:-8080} -t public server.php
