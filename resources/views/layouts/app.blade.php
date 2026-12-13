@@ -1184,7 +1184,7 @@ body, .app-content-area { background-color: #F1F6FB; }
                 </div>
                 <ul class="dropdown-menu-custom">
                     <li><a href="{{route('account.service')}}">{{ App::getLocale() === 'km' ? 'លក់សេវាកម្ម' : 'Service Sale' }}</a></li>
-                    <li><a href="{{route('account.opd')}}">{{ App::getLocale() === 'km' ? 'លក់ ' : ' Sale' }}</a></li>
+                {{--    <li><a href="{{route('account.opd')}}">{{ App::getLocale() === 'km' ? 'លក់ ' : ' Sale' }}</a></li> --}}
                 {{--    <li><a href="{{route('account.package')}}">{{ App::getLocale() === 'km' ? 'លក់កញ្ចប់សេវា' : 'Package Sale' }}</a></li> --}}
                 </ul>
             </li>
