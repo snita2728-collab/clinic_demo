@@ -1140,7 +1140,7 @@ body, .app-content-area { background-color: #F1F6FB; }
                 </div>
                 <ul class="dropdown-menu-custom">
                     <li><a href="{{route('invoice.index')}}">{{ App::getLocale() === 'km' ? 'វិក្កយបត្រសេវាកម្ម' : 'Service Bill' }}</a></li>
-                    <li><a href="{{route('opd.index')}}">{{ App::getLocale() === 'km' ? 'វិក្កយបត្រ OPD' : 'OPD Bill' }}</a></li>
+                  {{--  <li><a href="{{route('opd.index')}}">{{ App::getLocale() === 'km' ? 'វិក្កយបត្រ OPD' : 'OPD Bill' }}</a></li> --}}
                 {{--    <li><a href="{{url('package/sale')}}">{{ App::getLocale() === 'km' ? 'វិក្កយបត្រកញ្ចប់' : 'Package Bill' }}</a></li> --}}
                     @permission('search.invoice')
                     <li><a href="{{route('search.invoice')}}">{{ App::getLocale() === 'km' ? 'របាយការណ៍វិក្កយបត្រ' : 'Invoice Report' }}</a></li>
